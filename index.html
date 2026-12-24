@@ -214,7 +214,7 @@
     .rail{position:absolute;left:0;right:0;top:132px;bottom:86px;height:auto;max-height:none;margin:0}
     .rail-items{perspective-origin:34% 70%}
     .rail-line{top:58%;opacity:.5}
-    .rail-item{width:24vw;max-width:268px;bottom:24%;left:29%}
+    .rail-item{width:min(24vw,32vh,268px);bottom:24%;left:29%}
     .pcard{position:absolute;left:auto;right:var(--pad);top:50%;transform:translateY(-42%);width:318px;margin:0;padding:20px}
     .pcard h1{font-size:30px}
     .rail-hint{position:absolute;bottom:20px;left:50%;margin:0;transform:translateX(-50%)}
@@ -424,20 +424,35 @@ function railLayout(){
     el.style.opacity = ad > 3 ? 0 : (ad > 2 ? 0.45 : 1);
     el.style.filter = i === active ? 'none' : 'grayscale(.2) contrast(.97) brightness(.99)';
   });
-  /* hang every piece a fixed distance below the tilted wire */
+  /* hang every piece a fixed distance below the tilted wire,
+     and place the wire so the hanging cluster always sits in frame */
   var lineEl = rail.querySelector('.rail-line');
   if(lineEl){
-    var lr = lineEl.getBoundingClientRect();
     var slope = Math.tan(9 * Math.PI / 180);
     var stem = wide ? 30 : 22;
+    var railRect = rail.getBoundingClientRect();
+    var boxes = [];
     [].forEach.call(itemsEl.children, function(el){
+      el.style.transform = el.dataset.tf;
+      boxes.push(el.getBoundingClientRect());
+    });
+    var lr = lineEl.getBoundingClientRect();
+    var mid = boxes[Math.min(active, boxes.length - 1)];
+    var midCx = mid.left + mid.width / 2;
+    var targetY = railRect.top + railRect.height * (wide ? 0.22 : 0.26);
+    var centerY = lr.top + lr.height / 2;
+    var curY = centerY - slope * (lr.right - midCx);
+    var shift = (targetY - stem) - curY;
+    lineEl.style.top = Math.round(lr.top + shift - railRect.top) + 'px';
+    centerY += shift;
+    [].forEach.call(itemsEl.children, function(el, i){
       var base = el.dataset.tf;
       el.style.transform = base;
-      var r = el.getBoundingClientRect();
+      var r = boxes[i];
       var cx = r.left + r.width / 2;
-      var lineY = lr.top + lr.height / 2 - slope * (lr.right - cx);
+      var lineY = centerY - slope * (lr.right - cx);
       var delta = (lineY + stem) - r.top;
-      if(Math.abs(delta) > 620) delta = 0;
+      if(Math.abs(delta) > 900) delta = 0;
       el.style.transform = 'translateY(' + Math.round(delta) + 'px) ' + base;
       var hook = el.querySelector('.hook');
       if(hook){ hook.style.height = stem + 'px'; hook.style.opacity = 1; }
