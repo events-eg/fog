@@ -65,7 +65,7 @@
   .menu .x{position:absolute;top:16px;left:var(--pad);width:34px;height:34px;border:1px solid var(--line);background:none;font-size:15px;cursor:pointer}
 
   /* ---------------- hero ---------------- */
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:58px}
+  .hero{position:relative;min-height:88svh;display:flex;flex-direction:column;overflow:hidden;padding-top:58px}
   .hero::before{ /* blurred dark mass, like the reference */
     content:"";position:absolute;z-index:0;pointer-events:none;
     width:150%;height:58%;left:-25%;top:30%;
@@ -77,20 +77,20 @@
   .hero-head{position:relative;z-index:3;display:flex;align-items:baseline;justify-content:space-between;padding:4px var(--pad) 0}
   .hero-head .micro{max-width:16ch;line-height:1.5}
   .rail{
-    position:relative;z-index:2;height:36svh;min-height:240px;max-height:320px;margin:2px 0 16px;
+    position:relative;z-index:2;height:38svh;min-height:250px;max-height:330px;margin:0 0 10px;
     touch-action:pan-y;user-select:none;-webkit-user-select:none;
   }
   .rail-line{position:absolute;left:-8%;right:-8%;top:36%;height:1px;background:var(--ink);opacity:.6;transform:rotate(9deg);transform-origin:right center;z-index:1}
   .rail-items{list-style:none;margin:0;padding:0;position:absolute;inset:0;z-index:2;perspective:1000px;perspective-origin:50% 70%}
   .rail-item{
-    position:absolute;bottom:6%;left:50%;width:38vw;max-width:190px;
+    position:absolute;bottom:11%;left:50%;width:46vw;max-width:215px;
     transform-origin:bottom center;transform-style:preserve-3d;
     transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .5s,filter .5s;
     will-change:transform;cursor:grab;
   }
-  .rail-item img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--bone-2);
-    box-shadow:0 18px 34px -18px rgba(17,17,16,.45);border-radius:1px}
-  .rail-item .hook{position:absolute;top:-13px;left:50%;width:1px;height:13px;background:var(--ink);opacity:.6}
+  .rail-item img{width:100%;height:auto;object-fit:contain;background:none;border-radius:0;
+    filter:drop-shadow(0 16px 22px rgba(17,17,16,.13))}
+  .rail-item .hook{display:none}
   .rail-item .hook::after{content:"";position:absolute;top:-4px;left:-3px;width:7px;height:7px;border:1px solid var(--ink);border-radius:50%}
 
   /* product card */
@@ -138,11 +138,11 @@
   .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
 
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .item{border:1px solid var(--line-soft);background:var(--paper);padding:8px;border-radius:2px;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,opacity .4s}
+  .item{background:none;padding:0;border:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .4s}
   .item[hidden]{display:none}
-  .item:hover{transform:translateY(-3px);border-color:var(--line)}
-  .item .ph{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--bone-2)}
-  .item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .item:hover{transform:translateY(-3px)}
+  .item .ph{position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+  .item .ph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(17,17,16,.10));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .item:hover .ph img{transform:scale(1.05)}
   .item .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px}
   .item .nm h3{margin:0;font-size:11.5px;font-weight:600;letter-spacing:-.01em}
@@ -214,7 +214,7 @@
     .rail{position:absolute;left:0;right:0;top:132px;bottom:86px;height:auto;max-height:none;margin:0}
     .rail-items{perspective-origin:44% 70%}
     .rail-line{top:48%;opacity:.5}
-    .rail-item{width:20vw;max-width:205px;bottom:2%;left:42%}
+    .rail-item{width:22vw;max-width:235px;bottom:13%;left:42%}
     .pcard{position:absolute;left:auto;right:var(--pad);top:50%;transform:translateY(-46%);width:330px;margin:0;padding:20px}
     .pcard h1{font-size:30px}
     .rail-hint{position:absolute;bottom:20px;left:50%;margin:0;transform:translateX(-50%)}
@@ -293,10 +293,8 @@
     <div class="filters" id="filters">
       <button data-f="all" aria-pressed="true">الكل</button>
       <button data-f="jackets" aria-pressed="false">جاكيتات</button>
+      <button data-f="knit" aria-pressed="false">بلوفرات</button>
       <button data-f="sweat" aria-pressed="false">سويت شيرت</button>
-      <button data-f="tees" aria-pressed="false">تيشرتات</button>
-      <button data-f="pants" aria-pressed="false">بناطيل</button>
-      <button data-f="sets" aria-pressed="false">أطقم</button>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -377,23 +375,21 @@ var WA = 'https://wa.me/201507536834';
 
 /* ---------- data ---------- */
 var PRODUCTS = [
-  {id:'p1', img:'p1.jpg', cat:'sweat',  catLabel:'FLEECE',   name:'HALF-ZIP FLEECE', ar:'هاف زيب فروتييه', price:280, priceTxt:'٢٨٠ ج',
-   desc:'فروتييه نص زيب بخامة تقيلة، دافي وخفيف على الجسم. متوفر في الفروع.', colors:[['#b9a8d6','بنفسجي'],['#2f2f31','أسود'],['#cfc7bb','بيج']], sizes:['S','M','L','XL','2XL']},
-  {id:'p2', img:'p2.jpg', cat:'jackets', catLabel:'OVERSHIRT', name:'COTTON OVERSHIRT', ar:'أوفرشيرت قطن', price:400, priceTxt:'٤٠٠ ج',
-   desc:'أوفرشيرت قطن بجيوب على الصدر، يتلبس فوق تيشرت أو لوحده.', colors:[['#cfc9bd','بيج'],['#3a3a3c','رمادي غامق'],['#7d8471','زيتي']], sizes:['S','M','L','XL','2XL']},
-  {id:'p3', img:'p3.jpg', cat:'jackets', catLabel:'PADDED',    name:'PADDED JACKET', ar:'جاكيت مبطن', price:450, priceTxt:'٤٥٠ ج',
-   desc:'جاكيت مبطن بسحاب، قصّة نضيفة وحشو خفيف للشتا.', colors:[['#ded6c6','كريمي'],['#2b2b2d','أسود']], sizes:['S','M','L','XL']},
-  {id:'p4', img:'p4.jpg', cat:'jackets', catLabel:'DENIM',     name:'DENIM TRUCKER', ar:'جاكيت دنيم', price:450, priceTxt:'٤٥٠ ج',
-   desc:'جاكيت دنيم تقيل بقصة مظبوطة، يتلبس لوحده أو فوق سويت شيرت.', colors:[['#3f4145','أسود دنيم'],['#5a6a86','أزرق دنيم']], sizes:['S','M','L','XL']},
-  {id:'p5', img:'p5.jpg', cat:'tees',    catLabel:'LONG SLEEVE',name:'LONG SLEEVE TEE', ar:'تيشرت كم طويل', price:160, priceTxt:'١٦٠ ج',
-   desc:'تيشرت كم طويل بقطن مصري، أساسي لكل يوم.', colors:[['#f2f0ea','أوف وايت'],['#1d1d1f','أسود'],['#5c5f63','رمادي']], sizes:['S','M','L','XL','2XL']},
-  {id:'p6', img:'p6.jpg', cat:'sets',    catLabel:'KNIT',      name:'KNIT SET', ar:'طقم تريكو', price:280, priceTxt:'٢٨٠ ج',
-   desc:'طقم تريكو بحبكة ناعمة، مناسب للشتا والمناسبات.', colors:[['#cfc6b6','بيج'],['#22222a','أسود'],['#8e9299','رمادي']], sizes:['S','M','L','XL']}
+  {id:'denim', img:'denim.webp', cat:'jackets', catLabel:'DENIM JACKET', name:'DENIM BOMBER', ar:'جاكت دنيم', price:750, priceTxt:'٧٥٠ ج',
+   desc:'جاكت دنيم بقصة بومبر، سحاب كامل وجيوب على الصدر. من تشكيلة الجواكت الجديدة.', colors:[['#26262a','أسود'],['#6b4a33','بني']], sizes:['S','M','L','XL','2XL']},
+  {id:'black', img:'black.webp', cat:'knit', catLabel:'HALF-ZIP KNIT', name:'BLACK HALF-ZIP', ar:'بلوفر نص سوستة أسود', price:540, priceTxt:'٥٤٠ ج',
+   desc:'بلوفر تريكو بحبكة مضلعة ونص سوستة، خامة تقيلة ودافية للشتا.', colors:[['#1c1c1e','أسود'],['#8e9299','رمادي'],['#cfc6b6','بيج']], sizes:['M','L','XL','2XL']},
+  {id:'grey', img:'grey.webp', cat:'knit', catLabel:'HALF-ZIP KNIT', name:'GREY HALF-ZIP', ar:'بلوفر نص سوستة رمادي', price:500, priceTxt:'٥٠٠ ج',
+   desc:'نفس الحبكة المضلعة بلون رمادي هادي، يتلبس فوق قميص أو لوحده.', colors:[['#8e9299','رمادي'],['#1c1c1e','أسود'],['#f0ece3','أوف وايت']], sizes:['M','L','XL','2XL']},
+  {id:'fleece', img:'fleece.webp', cat:'sweat', catLabel:'FLEECE HALF-ZIP', name:'FLEECE HALF-ZIP', ar:'سويت شيرت نص سوستة', price:550, priceTxt:'٥٥٠ ج',
+   desc:'سويت شيرت فليس نص سوستة بجيوب، دافي وخفيف. متاح جملة للمحلات.', colors:[['#e7e3da','أوف وايت'],['#1c1c1e','أسود'],['#6f6a60','رمادي غامق']], sizes:['M','L','XL','2XL']},
+  {id:'white', img:'white.webp', cat:'sweat', catLabel:'CREW SWEAT', name:'WHITE CREW', ar:'سويت شيرت أبيض', price:500, priceTxt:'٥٠٠ ج',
+   desc:'سويت شيرت رقبة دائرية بقطن تقيل، أساسي في كل دولاب.', colors:[['#f4f2ec','أبيض'],['#1c1c1e','أسود'],['#cfc6b6','بيج']], sizes:['M','L','XL','2XL']}
 ];
 
 /* ---------- hero rail ---------- */
 var rail = document.getElementById('rail'), itemsEl = document.getElementById('railItems');
-var active = 3; // start on the denim jacket
+var active = 0; // start on the denim jacket
 
 function railLayout(){
   var n = PRODUCTS.length;
@@ -486,25 +482,31 @@ function syncCta(){
   pcCta.href = WA + '?text=' + encodeURIComponent(msg);
 }
 
-/* drag + wheel + keys */
-var dragging=false, startX=0, moved=0, lastStep=0;
-rail.addEventListener('pointerdown', function(e){ dragging=true; startX=e.clientX; moved=0; lastStep=0; rail.style.cursor='grabbing'; });
+/* drag: horizontal only, locked after the gesture shows its direction */
+var dragging=false, startX=0, startY=0, axis=null, lastStep=0;
+rail.addEventListener('pointerdown', function(e){ dragging=true; startX=e.clientX; startY=e.clientY; axis=null; lastStep=0; });
 window.addEventListener('pointermove', function(e){
   if(!dragging) return;
-  moved = e.clientX - startX;
-  var step = Math.round(moved / 70);
+  var dx = e.clientX - startX, dy = e.clientY - startY;
+  if(!axis){
+    if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+    axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+    if (axis === 'y'){ dragging=false; return; }   /* vertical gesture: let the page scroll */
+  }
+  var step = Math.round(dx / 70);
   if (step !== lastStep){ setActive(active - (step - lastStep)); lastStep = step; }
-});
-window.addEventListener('pointerup', function(){ dragging=false; rail.style.cursor=''; });
+}, {passive:true});
+window.addEventListener('pointerup', function(){ dragging=false; axis=null; }, {passive:true});
+window.addEventListener('pointercancel', function(){ dragging=false; axis=null; }, {passive:true});
 
+/* wheel: only horizontal intent is ours; vertical wheel/trackpad scrolls the page */
 var wheelLock = false;
 rail.addEventListener('wheel', function(e){
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+  e.preventDefault();
   if (wheelLock) return;
-  if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || Math.abs(e.deltaY) > 4){
-    e.preventDefault();
-    setActive(active + (e.deltaX + e.deltaY > 0 ? 1 : -1));
-    wheelLock = true; setTimeout(function(){ wheelLock=false; }, 320);
-  }
+  setActive(active + (e.deltaX > 0 ? 1 : -1));
+  wheelLock = true; setTimeout(function(){ wheelLock=false; }, 300);
 }, {passive:false});
 
 window.addEventListener('keydown', function(e){
@@ -552,7 +554,9 @@ function paint(){
   if (sticky) sticky.classList.toggle('show', y > window.innerHeight * 0.6);
   lastY = y; ticking=false;
 }
-window.addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(paint); } }, {passive:true});
+window.addEventListener('scroll', function(){
+  if(!ticking){ ticking=true; requestAnimationFrame(function(){ paint(); revealCheck(); ticking=false; }); }
+}, {passive:true});
 window.addEventListener('resize', function(){ railLayout(); });
 paint();
 
@@ -560,12 +564,11 @@ paint();
 var reveals = [].slice.call(document.querySelectorAll('.reveal'));
 function revealCheck(){
   var h = window.innerHeight;
-  reveals.forEach(function(el){
-    if (el.classList.contains('in')) return;
-    if (el.getBoundingClientRect().top < h * 0.92) el.classList.add('in');
+  reveals = reveals.filter(function(el){
+    if (el.getBoundingClientRect().top < h * 0.92){ el.classList.add('in'); return false; }
+    return true;
   });
 }
-window.addEventListener('scroll', revealCheck, {passive:true});
 window.addEventListener('load', revealCheck);
 revealCheck();
 
