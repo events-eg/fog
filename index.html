@@ -90,8 +90,8 @@
   }
   .rail-item img{width:100%;height:auto;object-fit:contain;background:none;border-radius:0;
     filter:drop-shadow(0 16px 22px rgba(17,17,16,.13))}
-  .rail-item .hook{display:none}
-  .rail-item .hook::after{content:"";position:absolute;top:-4px;left:-3px;width:7px;height:7px;border:1px solid var(--ink);border-radius:50%}
+  .rail-item .hook{position:absolute;left:50%;bottom:99%;width:1px;height:52px;background:linear-gradient(to top,rgba(17,17,16,.45),rgba(17,17,16,.75));transform:translateX(-.5px);pointer-events:none}
+  .rail-item .hook::before{content:"";position:absolute;left:50%;top:-9px;width:10px;height:10px;border:1.5px solid rgba(17,17,16,.85);border-bottom-color:transparent;border-radius:50%;transform:translateX(-50%) rotate(-18deg)}
 
   /* product card */
   .pcard{
@@ -212,10 +212,10 @@
     .hero{display:block;padding-top:0;min-height:100svh}
     .hero-head{position:absolute;top:96px;right:var(--pad);left:var(--pad);padding:0}
     .rail{position:absolute;left:0;right:0;top:132px;bottom:86px;height:auto;max-height:none;margin:0}
-    .rail-items{perspective-origin:44% 70%}
-    .rail-line{top:48%;opacity:.5}
-    .rail-item{width:22vw;max-width:235px;bottom:13%;left:42%}
-    .pcard{position:absolute;left:auto;right:var(--pad);top:50%;transform:translateY(-46%);width:330px;margin:0;padding:20px}
+    .rail-items{perspective-origin:34% 70%}
+    .rail-line{top:58%;opacity:.5}
+    .rail-item{width:24vw;max-width:268px;bottom:24%;left:29%}
+    .pcard{position:absolute;left:auto;right:var(--pad);top:50%;transform:translateY(-42%);width:318px;margin:0;padding:20px}
     .pcard h1{font-size:30px}
     .rail-hint{position:absolute;bottom:20px;left:50%;margin:0;transform:translateX(-50%)}
     .grid{grid-template-columns:repeat(4,1fr)}
@@ -264,7 +264,7 @@
             <h1 id="pcName">DENIM TRUCKER</h1>
             <p class="sub" id="pcSub">قطن مصري · شتاء ٢٠٢٦</p>
           </div>
-          <div class="price" id="pcPrice">٤٥٠ ج</div>
+          <div class="price" id="pcPrice">750 ج</div>
         </div>
         <p class="desc" id="pcDesc">جاكيت دنيم تقيل بقصة مظبوطة، يتلبس لوحده أو فوق سويت شيرت. متوفر في الفروع.</p>
         <div class="specs">
@@ -275,7 +275,7 @@
         </div>
         <div class="swatches" id="pcSwatches" aria-label="الألوان"></div>
         <div class="sizes" id="pcSizes"></div>
-        <a class="cta" id="pcCta" href="#order"><span>اطلب على واتساب</span><span id="pcCtaPrice">٤٥٠ ج ←</span></a>
+        <a class="cta" id="pcCta" href="#order"><span>اطلب على واتساب</span><span id="pcCtaPrice">750 ج ←</span></a>
       </article>
 
     <div class="rail-hint">اسحب لتتصفح · اسكرول للاستكشاف</div>
@@ -376,29 +376,29 @@ var WA = 'https://wa.me/201507536834';
 
 /* ---------- data ---------- */
 var PRODUCTS = [
-  {id:'denim', img:'denim.webp', cat:'jackets', catLabel:'DENIM JACKET', name:'DENIM BOMBER', ar:'جاكت دنيم', price:750, priceTxt:'٧٥٠ ج',
+  {id:'denim', img:'denim.webp', cat:'jackets', catLabel:'DENIM JACKET', name:'DENIM BOMBER', ar:'جاكت دنيم', price:750, priceTxt:'750 ج',
    desc:'جاكت دنيم بقصة بومبر، سحاب كامل وجيوب على الصدر. من تشكيلة الجواكت الجديدة.', colors:[['#26262a','أسود'],['#6b4a33','بني']], sizes:['S','M','L','XL','2XL']},
-  {id:'leather_grey', img:'leather_grey.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET GREY', ar:'جاكت جلد رمادي', price:750, priceTxt:'٧٥٠ ج',
+  {id:'leather_grey', img:'leather_grey.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET GREY', ar:'جاكت جلد رمادي', price:750, priceTxt:'750 ج',
    desc:'جاكت جلد تقيل بسحاب كامل وجيوب، من تشكيلة الشتاء. متاح في كل الفروع.', colors:[['#3a3c3e','رمادي'],['#1c1c1e','أسود'],['#6d2233','نبيتي'],['#4a2b1d','بني']], sizes:['S','M','L','XL','2XL']},
-  {id:'leather_black', img:'leatherblk.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET BLACK', ar:'جاكت جلد أسود', price:750, priceTxt:'٧٥٠ ج',
+  {id:'leather_black', img:'leatherblk.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET BLACK', ar:'جاكت جلد أسود', price:750, priceTxt:'750 ج',
    desc:'نفس الجاكت الجلد بالأسود اللامع، قصة كلاسيك وقفل سوستة.', colors:[['#141416','أسود'],['#3a3c3e','رمادي'],['#4a2b1d','بني']], sizes:['S','M','L','XL','2XL']},
-  {id:'leather_burg', img:'leather_burg.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET BURGUNDY', ar:'جاكت جلد نبيتي', price:750, priceTxt:'٧٥٠ ج',
+  {id:'leather_burg', img:'leather_burg.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET BURGUNDY', ar:'جاكت جلد نبيتي', price:750, priceTxt:'750 ج',
    desc:'لون نبيتي غامق بلمعة خفيفة، قطعة قوية تفرق في أي لوك.', colors:[['#6d2233','نبيتي'],['#141416','أسود'],['#4a2b1d','بني']], sizes:['S','M','L','XL','2XL']},
-  {id:'leather_brown', img:'leather_brown.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET BROWN', ar:'جاكت جلد بني', price:750, priceTxt:'٧٥٠ ج',
+  {id:'leather_brown', img:'leather_brown.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET BROWN', ar:'جاكت جلد بني', price:750, priceTxt:'750 ج',
    desc:'بني شوكولاتة دافي، جلد تقيل وتفاصيل كلاسيك على الياقة والأكمام.', colors:[['#4a2b1d','بني'],['#141416','أسود'],['#6d2233','نبيتي']], sizes:['S','M','L','XL','2XL']},
-  {id:'black', img:'black.webp', cat:'knit', catLabel:'HALF-ZIP KNIT', name:'BLACK HALF-ZIP', ar:'بلوفر نص سوستة أسود', price:540, priceTxt:'٥٤٠ ج',
+  {id:'black', img:'black.webp', cat:'knit', catLabel:'HALF-ZIP KNIT', name:'BLACK HALF-ZIP', ar:'بلوفر نص سوستة أسود', price:540, priceTxt:'540 ج',
    desc:'بلوفر تريكو بحبكة مضلعة ونص سوستة، خامة تقيلة ودافية للشتا.', colors:[['#1c1c1e','أسود'],['#8e9299','رمادي'],['#cfc6b6','بيج']], sizes:['M','L','XL','2XL']},
-  {id:'grey', img:'grey.webp', cat:'knit', catLabel:'HALF-ZIP KNIT', name:'GREY HALF-ZIP', ar:'بلوفر نص سوستة رمادي', price:500, priceTxt:'٥٠٠ ج',
+  {id:'grey', img:'grey.webp', cat:'knit', catLabel:'HALF-ZIP KNIT', name:'GREY HALF-ZIP', ar:'بلوفر نص سوستة رمادي', price:500, priceTxt:'500 ج',
    desc:'نفس الحبكة المضلعة بلون رمادي هادي، يتلبس فوق قميص أو لوحده.', colors:[['#8e9299','رمادي'],['#1c1c1e','أسود'],['#f0ece3','أوف وايت']], sizes:['M','L','XL','2XL']},
-  {id:'fleece', img:'fleece.webp', cat:'sweat', catLabel:'FLEECE HALF-ZIP', name:'FLEECE HALF-ZIP', ar:'سويت شيرت فليس', price:550, priceTxt:'٥٥٠ ج',
+  {id:'fleece', img:'fleece.webp', cat:'sweat', catLabel:'FLEECE HALF-ZIP', name:'FLEECE HALF-ZIP', ar:'سويت شيرت فليس', price:550, priceTxt:'550 ج',
    desc:'سويت شيرت فليس نص سوستة بجيوب، دافي وخفيف. متاح جملة للمحلات.', colors:[['#e7e3da','أوف وايت'],['#1c1c1e','أسود'],['#6f6a60','رمادي غامق']], sizes:['M','L','XL','2XL']},
-  {id:'sweat_beige', img:'sweat_beige.webp', cat:'sweat', catLabel:'HALF-ZIP SWEAT', name:'HALF-ZIP SWEAT', ar:'سويت شيرت نص سوستة', price:550, priceTxt:'٥٥٠ ج',
+  {id:'sweat_beige', img:'sweat_beige.webp', cat:'sweat', catLabel:'HALF-ZIP SWEAT', name:'HALF-ZIP SWEAT', ar:'سويت شيرت نص سوستة', price:550, priceTxt:'550 ج',
    desc:'سويت شيرت نص سوستة بلونين، قصة مريحة للخروجات والاستخدام اليومي. متاح بألوان متعددة.', colors:[['#d9c79b','بيج'],['#1c1c1e','أسود'],['#1aa3a3','تركواز'],['#c2306b','وردي'],['#7aa832','أخضر']], sizes:['M','L','XL','2XL']},
-  {id:'white', img:'white.webp', cat:'sweat', catLabel:'CREW SWEAT', name:'WHITE CREW', ar:'سويت شيرت أبيض', price:500, priceTxt:'٥٠٠ ج',
+  {id:'white', img:'white.webp', cat:'sweat', catLabel:'CREW SWEAT', name:'WHITE CREW', ar:'سويت شيرت أبيض', price:500, priceTxt:'500 ج',
    desc:'سويت شيرت رقبة دائرية بقطن تقيل، أساسي في كل دولاب.', colors:[['#f4f2ec','أبيض'],['#1c1c1e','أسود'],['#cfc6b6','بيج']], sizes:['M','L','XL','2XL']},
-  {id:'velvet_blue', img:'velvet_blue.webp', cat:'shirt', catLabel:'CORDUROY SHIRT', name:'CORDUROY SHIRT BLUE', ar:'قميص قطيفة أزرق', price:550, priceTxt:'٥٥٠ ج',
+  {id:'velvet_blue', img:'velvet_blue.webp', cat:'shirt', catLabel:'CORDUROY SHIRT', name:'CORDUROY SHIRT BLUE', ar:'قميص قطيفة أزرق', price:550, priceTxt:'550 ج',
    desc:'قميص قطيفة مضلع بأزرار خشب وجيب على الصدر، خامة تقيلة وشكل شيك.', colors:[['#5d6f86','أزرق رمادي'],['#e8e0cf','كريمي'],['#cbb99a','بيج']], sizes:['S','M','L','XL','2XL']},
-  {id:'velvet_cream', img:'velvet_cream.webp', cat:'shirt', catLabel:'CORDUROY SHIRT', name:'CORDUROY SHIRT CREAM', ar:'قميص قطيفة كريمي', price:550, priceTxt:'٥٥٠ ج',
+  {id:'velvet_cream', img:'velvet_cream.webp', cat:'shirt', catLabel:'CORDUROY SHIRT', name:'CORDUROY SHIRT CREAM', ar:'قميص قطيفة كريمي', price:550, priceTxt:'550 ج',
    desc:'نفس القميص القطيفة بالكريمي، يتلبس تحت الجاكت أو لوحده.', colors:[['#e8e0cf','كريمي'],['#5d6f86','أزرق رمادي'],['#cbb99a','بيج']], sizes:['S','M','L','XL','2XL']}
 ];
 
@@ -409,19 +409,40 @@ var active = 0; // start on the denim jacket
 function railLayout(){
   var n = PRODUCTS.length;
   var wide = window.innerWidth >= 900;
-  var stepPx = wide ? Math.min(window.innerWidth * 0.085, 108) : Math.min(window.innerWidth * 0.155, 62);
+  var stepPx = wide ? Math.min(window.innerWidth * 0.082, 112) : Math.min(window.innerWidth * 0.15, 60);
   [].forEach.call(itemsEl.children, function(el, i){
     var d = i - active;
     var ad = Math.abs(d);
     var x = d * stepPx;
-    var scale = 1 - Math.min(ad * 0.12, 0.52);
-    var y = ad * (wide ? 9 : 7);
-    var ry = Math.max(-26, Math.min(26, -d * 7));
-    el.style.transform = 'translateX(-50%) translateX(' + x + 'px) translateY(' + y + 'px) scale(' + scale + ') rotateY(' + ry + 'deg)';
+    var scale = 1 - Math.min(ad * 0.17, 0.62);
+    var y = ad * (wide ? 11 : 8);
+    var ry = Math.max(-42, Math.min(42, -d * 12));
+    var tf = 'translateX(-50%) translateX(' + x + 'px) translateY(' + y + 'px) scale(' + scale + ') rotateY(' + ry + 'deg)';
+    el.dataset.tf = tf;
+    el.style.transform = tf;
     el.style.zIndex = 40 - ad;
     el.style.opacity = ad > 3 ? 0 : (ad > 2 ? 0.45 : 1);
     el.style.filter = i === active ? 'none' : 'grayscale(.2) contrast(.97) brightness(.99)';
   });
+  /* hang every piece a fixed distance below the tilted wire */
+  var lineEl = rail.querySelector('.rail-line');
+  if(lineEl){
+    var lr = lineEl.getBoundingClientRect();
+    var slope = Math.tan(9 * Math.PI / 180);
+    var stem = wide ? 30 : 22;
+    [].forEach.call(itemsEl.children, function(el){
+      var base = el.dataset.tf;
+      el.style.transform = base;
+      var r = el.getBoundingClientRect();
+      var cx = r.left + r.width / 2;
+      var lineY = lr.top + lr.height / 2 - slope * (lr.right - cx);
+      var delta = (lineY + stem) - r.top;
+      if(Math.abs(delta) > 620) delta = 0;
+      el.style.transform = 'translateY(' + Math.round(delta) + 'px) ' + base;
+      var hook = el.querySelector('.hook');
+      if(hook){ hook.style.height = stem + 'px'; hook.style.opacity = 1; }
+    });
+  }
 }
 function renderRail(){
   itemsEl.innerHTML = '';
