@@ -318,7 +318,7 @@
         <p>FOG ماركة ملابس رجالي بتهتم بالتفاصيل: قطع عملية، ألوان هادية، وقصات مريحة تتلبس كل يوم.</p>
         <p>دي تشكيلة الشتاء — جاكيتات، بلوفرات، سويت شيرت وقمصان. اختار اللي يعجبك واطلبه على واتساب.</p>
         <div class="stats">
-          <div><b>12</b><span>Pieces</span></div>
+          <div><b id="statPieces">9</b><span>Pieces</span></div>
           <div><b>4</b><span>Categories</span></div>
           <div><b>WA</b><span>Order</span></div>
         </div>
@@ -387,16 +387,10 @@ var PRODUCTS = [
    desc:'لون نبيتي غامق بلمعة خفيفة، قطعة قوية تفرق في أي لوك.', colors:[['#6d2233','نبيتي'],['#141416','أسود'],['#4a2b1d','بني']], sizes:['S','M','L','XL','2XL']},
   {id:'leather_brown', img:'leather_brown.webp', cat:'jackets', catLabel:'LEATHER JACKET', name:'LEATHER JACKET BROWN', ar:'جاكت جلد بني', price:750, priceTxt:'750 ج',
    desc:'بني شوكولاتة دافي، جلد تقيل وتفاصيل كلاسيك على الياقة والأكمام.', colors:[['#4a2b1d','بني'],['#141416','أسود'],['#6d2233','نبيتي']], sizes:['S','M','L','XL','2XL']},
-  {id:'black', img:'black.webp', cat:'knit', catLabel:'HALF-ZIP KNIT', name:'BLACK HALF-ZIP', ar:'بلوفر نص سوستة أسود', price:540, priceTxt:'540 ج',
-   desc:'بلوفر تريكو بحبكة مضلعة ونص سوستة، خامة تقيلة ودافية للشتا.', colors:[['#1c1c1e','أسود'],['#8e9299','رمادي'],['#cfc6b6','بيج']], sizes:['M','L','XL','2XL']},
   {id:'grey', img:'grey.webp', cat:'knit', catLabel:'HALF-ZIP KNIT', name:'GREY HALF-ZIP', ar:'بلوفر نص سوستة رمادي', price:500, priceTxt:'500 ج',
    desc:'نفس الحبكة المضلعة بلون رمادي هادي، يتلبس فوق قميص أو لوحده.', colors:[['#8e9299','رمادي'],['#1c1c1e','أسود'],['#f0ece3','أوف وايت']], sizes:['M','L','XL','2XL']},
-  {id:'fleece', img:'fleece.webp', cat:'sweat', catLabel:'FLEECE HALF-ZIP', name:'FLEECE HALF-ZIP', ar:'سويت شيرت فليس', price:550, priceTxt:'550 ج',
-   desc:'سويت شيرت فليس نص سوستة بجيوب، دافي وخفيف.', colors:[['#e7e3da','أوف وايت'],['#1c1c1e','أسود'],['#6f6a60','رمادي غامق']], sizes:['M','L','XL','2XL']},
   {id:'sweat_beige', img:'sweat_beige.webp', cat:'sweat', catLabel:'HALF-ZIP SWEAT', name:'HALF-ZIP SWEAT', ar:'سويت شيرت نص سوستة', price:550, priceTxt:'550 ج',
    desc:'سويت شيرت نص سوستة بلونين، قصة مريحة للخروجات والاستخدام اليومي.', colors:[['#d9c79b','بيج'],['#1c1c1e','أسود'],['#1aa3a3','تركواز'],['#c2306b','وردي'],['#7aa832','أخضر']], sizes:['M','L','XL','2XL']},
-  {id:'white', img:'white.webp', cat:'sweat', catLabel:'CREW SWEAT', name:'WHITE CREW', ar:'سويت شيرت أبيض', price:500, priceTxt:'500 ج',
-   desc:'سويت شيرت رقبة دائرية بحبكة تقيلة، أساسي في كل دولاب.', colors:[['#f4f2ec','أبيض'],['#1c1c1e','أسود'],['#cfc6b6','بيج']], sizes:['M','L','XL','2XL']},
   {id:'velvet_blue', img:'velvet_blue.webp', cat:'shirt', catLabel:'CORDUROY SHIRT', name:'CORDUROY SHIRT BLUE', ar:'قميص قطيفة أزرق', price:550, priceTxt:'550 ج',
    desc:'قميص قطيفة مضلع بأزرار خشب وجيب على الصدر، خامة تقيلة وشكل شيك.', colors:[['#5d6f86','أزرق رمادي'],['#e8e0cf','كريمي'],['#cbb99a','بيج']], sizes:['S','M','L','XL','2XL']},
   {id:'velvet_cream', img:'velvet_cream.webp', cat:'shirt', catLabel:'CORDUROY SHIRT', name:'CORDUROY SHIRT CREAM', ar:'قميص قطيفة كريمي', price:550, priceTxt:'550 ج',
@@ -586,6 +580,7 @@ PRODUCTS.forEach(function(p){
 });
 
 document.getElementById('countLabel').textContent = grid.children.length + ' قطعة';
+var sp=document.getElementById('statPieces'); if(sp) sp.textContent = PRODUCTS.length;
 
 /* filters */
 document.getElementById('filters').addEventListener('click', function(e){
