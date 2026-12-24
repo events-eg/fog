@@ -214,7 +214,7 @@
     .rail{position:absolute;left:0;right:0;top:132px;bottom:86px;height:auto;max-height:none;margin:0}
     .rail-items{perspective-origin:34% 70%}
     .rail-line{top:58%;opacity:.5}
-    .rail-item{width:min(24vw,32vh,268px);bottom:24%;left:29%}
+    .rail-item{width:min(24vw,32vh,268px);max-width:none;bottom:24%;left:29%}
     .pcard{position:absolute;left:auto;right:var(--pad);top:50%;transform:translateY(-42%);width:318px;margin:0;padding:20px}
     .pcard h1{font-size:30px}
     .rail-hint{position:absolute;bottom:20px;left:50%;margin:0;transform:translateX(-50%)}
@@ -465,6 +465,8 @@ function renderRail(){
     var li = document.createElement('li');
     li.className = 'rail-item';
     li.innerHTML = '<span class="hook"></span><img src="' + p.img + '" alt="' + p.name + '" draggable="false">';
+    var im = li.querySelector('img');
+    if(im){ im.addEventListener('load', function(){ railLayout(); }); }
     li.addEventListener('click', function(){ setActive(i); });
     itemsEl.appendChild(li);
   });
@@ -611,6 +613,7 @@ window.addEventListener('scroll', function(){
   if(!ticking){ ticking=true; requestAnimationFrame(function(){ paint(); revealCheck(); ticking=false; }); }
 }, {passive:true});
 window.addEventListener('resize', function(){ railLayout(); });
+window.addEventListener('load', function(){ railLayout(); });
 paint();
 
 /* reveal */
