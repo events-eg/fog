@@ -559,7 +559,7 @@
       var el = reveals[i];
       if (el.classList.contains('in')) continue;
       var r = el.getBoundingClientRect();
-      if (r.top < h * 0.9 && r.bottom > 0) el.classList.add('in');
+      if (r.top < h * 0.9) el.classList.add('in');
     }
     if (aboutEl && !aboutEl.classList.contains('in')){
       if (aboutEl.getBoundingClientRect().top < h * 0.72) aboutEl.classList.add('in');
