@@ -117,7 +117,7 @@
   .card__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .card__name{margin:0;font-size:16.5px;font-weight:800}
   .card__name small{display:block;font-family:var(--display);font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:400;margin-top:4px}
-  .price{font-weight:800;font-size:13px;color:var(--acid);white-space:nowrap}
+  .price{font-weight:800;font-size:15px;color:var(--paper);white-space:nowrap}
   .sizes{display:flex;gap:6px;flex-wrap:wrap}
   .sizes span{font-size:11px;font-weight:600;color:#cfcdc8;border:1px solid var(--line);border-radius:3px;padding:3px 8px;letter-spacing:.04em}
   .card__order{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.22);
@@ -200,6 +200,66 @@
     .scroll-cue{display:flex;position:absolute;bottom:34px;left:var(--pad);align-items:center;gap:10px;
       font-family:var(--display);font-size:10px;letter-spacing:.24em;color:#c9c7c2;writing-mode:vertical-rl}
   }
+
+  /* ================= motion layer ================= */
+  .nav.hide{transform:translateY(-110%)}
+  .nav{transition:transform .4s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s,backdrop-filter .35s}
+
+  .hero-media img{will-change:transform}
+  .hero-inner{will-change:transform,opacity}
+
+  /* hero entrance */
+  .hero-inner > *{opacity:0;transform:translateY(26px);animation:riseIn .95s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-inner > *:nth-child(1){animation-delay:.08s}
+  .hero-inner > *:nth-child(2){animation-delay:.16s}
+  .hero-inner > *:nth-child(3){animation-delay:.30s}
+  .hero-inner > *:nth-child(4){animation-delay:.44s}
+  .hero-inner > *:nth-child(5){animation-delay:.56s}
+  .hero-title{animation:titleIn 1.1s cubic-bezier(.2,.7,.2,1) .12s both}
+  @keyframes riseIn{to{opacity:1;transform:none}}
+  @keyframes titleIn{
+    from{opacity:0;transform:translateY(44px) scale(.97);clip-path:inset(0 0 100% 0)}
+    to{opacity:1;transform:none;clip-path:inset(0 0 -10% 0)}
+  }
+
+  /* cards: lift + touch response */
+  .card{transition:border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+  .card:active{transform:scale(.986)}
+  .card:active .card__media img{transform:scale(1.07)}
+  @media (hover:hover){
+    .card:hover{transform:translateY(-5px)}
+    .card:hover .card__media img{transform:scale(1.05)}
+  }
+
+  /* dark -> light curtain on the brand section */
+  .about{position:relative;background:#0a0a0b;overflow:hidden}
+  .about .curtain{
+    position:absolute;inset:0;z-index:0;background:var(--paper);
+    clip-path:inset(100% 0 0 0);transition:clip-path 1.05s cubic-bezier(.65,0,.35,1);
+  }
+  .about.in .curtain{clip-path:inset(0 0 0 0)}
+  .about .wrap{position:relative;z-index:1}
+  .about .about-media,.about .about-text{
+    opacity:0;transform:translateY(28px);
+    transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);
+  }
+  .about.in .about-media{opacity:1;transform:none;transition-delay:.35s}
+  .about.in .about-text{opacity:1;transform:none;transition-delay:.5s}
+
+  /* section edges get a soft mask so blocks blend instead of butting */
+  .wrap{position:relative}
+  .prices .wrap::before,.order::after{
+    content:"";position:absolute;left:0;right:0;height:90px;pointer-events:none;
+    background:linear-gradient(180deg,var(--ink),transparent);
+  }
+  .prices .wrap::before{top:0;opacity:.0}
+
+  @media (prefers-reduced-motion:reduce){
+    .hero-inner > *,.hero-title{animation:none;opacity:1;transform:none;clip-path:none}
+    .about .curtain{transition:none;clip-path:inset(0)}
+    .about .about-media,.about .about-text{opacity:1;transform:none;transition:none}
+    .nav{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -268,60 +328,60 @@
     </div>
 
     <div class="grid">
-      <article class="card reveal">
+      
         <div class="card__media"><img src="p1.jpg" alt="هاف زيب فروتييه" loading="lazy"><span class="card__tag">NEW</span></div>
         <div class="card__body">
-          <div class="card__row"><h3 class="card__name">هاف زيب فروتييه <small>HALF-ZIP FLEECE</small></h3><div class="price">السعر في الفرع</div></div>
+          <div class="card__row"><h3 class="card__name">هاف زيب فروتييه <small>HALF-ZIP FLEECE</small></h3><div class="price">٢٨٠ ج</div></div>
           <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span></div>
           <a class="card__order" href="#order" data-product="هاف زيب فروتييه">اطلب على واتساب
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.1-.2.3 0 .5.2.4.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.9.9c.2.1.4.1.4.2.1.2.1.7-.1 1.3Z"/></svg></a>
         </div>
       </article>
 
-      <article class="card reveal">
+      
         <div class="card__media"><img src="p2.jpg" alt="أوفرشيرت قطن" loading="lazy"></div>
         <div class="card__body">
-          <div class="card__row"><h3 class="card__name">أوفرشيرت قطن <small>COTTON OVERSHIRT</small></h3><div class="price">السعر في الفرع</div></div>
+          <div class="card__row"><h3 class="card__name">أوفرشيرت قطن <small>COTTON OVERSHIRT</small></h3><div class="price">٤٠٠ ج</div></div>
           <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span></div>
           <a class="card__order" href="#order" data-product="أوفرشيرت قطن">اطلب على واتساب
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.1-.2.3 0 .5.2.4.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.9.9c.2.1.4.1.4.2.1.2.1.7-.1 1.3Z"/></svg></a>
         </div>
       </article>
 
-      <article class="card reveal">
+      
         <div class="card__media"><img src="p3.jpg" alt="جاكيت مبطن" loading="lazy"></div>
         <div class="card__body">
-          <div class="card__row"><h3 class="card__name">جاكيت مبطن <small>PADDED JACKET</small></h3><div class="price">السعر في الفرع</div></div>
+          <div class="card__row"><h3 class="card__name">جاكيت مبطن <small>PADDED JACKET</small></h3><div class="price">٤٥٠ ج</div></div>
           <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
           <a class="card__order" href="#order" data-product="جاكيت مبطن">اطلب على واتساب
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.1-.2.3 0 .5.2.4.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.9.9c.2.1.4.1.4.2.1.2.1.7-.1 1.3Z"/></svg></a>
         </div>
       </article>
 
-      <article class="card reveal">
+      
         <div class="card__media"><img src="p4.jpg" alt="جاكيت دنيم" loading="lazy"><span class="card__tag">DENIM</span></div>
         <div class="card__body">
-          <div class="card__row"><h3 class="card__name">جاكيت دنيم <small>DENIM TRUCKER</small></h3><div class="price">السعر في الفرع</div></div>
+          <div class="card__row"><h3 class="card__name">جاكيت دنيم <small>DENIM TRUCKER</small></h3><div class="price">٤٥٠ ج</div></div>
           <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
           <a class="card__order" href="#order" data-product="جاكيت دنيم">اطلب على واتساب
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.1-.2.3 0 .5.2.4.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.9.9c.2.1.4.1.4.2.1.2.1.7-.1 1.3Z"/></svg></a>
         </div>
       </article>
 
-      <article class="card reveal">
+      
         <div class="card__media"><img src="p5.jpg" alt="تيشرت كم طويل" loading="lazy"></div>
         <div class="card__body">
-          <div class="card__row"><h3 class="card__name">تيشرت كم طويل <small>LONG SLEEVE TEE</small></h3><div class="price">السعر في الفرع</div></div>
+          <div class="card__row"><h3 class="card__name">تيشرت كم طويل <small>LONG SLEEVE TEE</small></h3><div class="price">١٦٠ ج</div></div>
           <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span><span>2XL</span></div>
           <a class="card__order" href="#order" data-product="تيشرت كم طويل">اطلب على واتساب
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.1-.2.3 0 .5.2.4.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.9.9c.2.1.4.1.4.2.1.2.1.7-.1 1.3Z"/></svg></a>
         </div>
       </article>
 
-      <article class="card reveal">
+      
         <div class="card__media"><img src="p6.jpg" alt="طقم تريكو" loading="lazy"></div>
         <div class="card__body">
-          <div class="card__row"><h3 class="card__name">طقم تريكو <small>KNIT SET</small></h3><div class="price">السعر في الفرع</div></div>
+          <div class="card__row"><h3 class="card__name">طقم تريكو <small>KNIT SET</small></h3><div class="price">٢٨٠ ج</div></div>
           <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
           <a class="card__order" href="#order" data-product="طقم تريكو">اطلب على واتساب
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.3.4c-.1.1-.2.3 0 .5.2.4.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.9.9c.2.1.4.1.4.2.1.2.1.7-.1 1.3Z"/></svg></a>
@@ -346,16 +406,19 @@
         <div class="price-row"><span class="cat">تيشرت بولو <small>POLO</small></span><span class="val">٢٢٠ ج<s>٢٩٠ ج</s></span></div>
         <div class="price-row"><span class="cat">قميص أوكسفورد / كتان <small>SHIRT</small></span><span class="val">٢٧٠ ج<s>٣٤٠ ج</s></span></div>
         <div class="price-row"><span class="cat">قميص جينز / جبردين <small>DENIM SHIRT</small></span><span class="val">٤٠٠ ج<s>٤٥٠ ج</s></span></div>
-        <div class="price-row"><span class="cat">بنطلون قطن <small>COTTON PANTS</small></span><span class="val">٣٥٠ ج</span></div>
+        <div class="price-row"><span class="cat">بنطلون قطن <small>COTTON PANTS</small></span><span class="val">٣٣٠ ج</span></div>
         <div class="price-row"><span class="cat">بنطلون كارجو <small>CARGO</small></span><span class="val">٣٦٠ ج</span></div>
         <div class="price-row"><span class="cat">بنطلون جينز / جبردين <small>JEANS</small></span><span class="val">٣٨٠ ج<s>٤٣٠ ج</s></span></div>
-        <div class="price-row"><span class="cat">شورت قطن <small>SHORTS</small></span><span class="val">٢٥٠ ج<s>٢٨٠ ج</s></span></div>
+        <div class="price-row"><span class="cat">شورت قطن <small>SHORTS</small></span><span class="val">٢٠٠ ج<s>٢٨٠ ج</s></span></div>
+        <div class="price-row"><span class="cat">سويت شيرت / هاف زيب <small>SWEATSHIRT</small></span><span class="val">٢٨٠ ج</span></div>
+        <div class="price-row"><span class="cat">جاكيت <small>JACKET</small></span><span class="val">٤٥٠ ج</span></div>
         <div class="price-row"><span class="cat">كوتش <small>SHOES</small></span><span class="val">من ٢٥٠ ج</span></div>
       </div>
     </div>
   </section>
 
   <section id="about" class="about">
+    <span class="curtain" aria-hidden="true"></span>
     <div class="wrap">
       <div class="about-grid">
         <div class="about-media reveal">
@@ -444,12 +507,37 @@
 <script>
   var WA = 'https://wa.me/201507536834';
   var nav = document.getElementById('nav'), sticky = document.getElementById('stickyOrder');
-  function onScroll(){
-    var y = window.scrollY;
+  var heroEl = document.querySelector('.hero'),
+      heroImg = document.querySelector('.hero-media img'),
+      heroInner = document.querySelector('.hero-inner');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lastY = 0, ticking = false;
+
+  function paint(){
+    var y = window.scrollY || window.pageYOffset;
+    var vh = window.innerHeight;
+
+    // header: solid after the top, hide on the way down, show on the way up
     nav.classList.toggle('solid', y > 40);
-    if (sticky) sticky.classList.toggle('show', y > 520);
+    if (y > lastY + 6 && y > 180) nav.classList.add('hide');
+    else if (y < lastY - 6) nav.classList.remove('hide');
+
+    // sticky order bar appears after the first screen
+    if (sticky) sticky.classList.toggle('show', y > vh * 0.75);
+
+    // hero parallax: image moves slower than the scroll, type drifts and fades
+    if (!reduce && heroEl && y < vh * 1.4) {
+      heroImg.style.transform = 'translate3d(0,' + (y * 0.34).toFixed(1) + 'px,0) scale(' + (1 + y * 0.00022).toFixed(3) + ')';
+      heroInner.style.transform = 'translate3d(0,' + (y * 0.13).toFixed(1) + 'px,0)';
+      heroInner.style.opacity = Math.max(0, 1 - y / (vh * 0.92)).toFixed(3);
+    }
+    lastY = y;
+    ticking = false;
   }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  function onScroll(){ if (!ticking){ ticking = true; window.requestAnimationFrame(paint); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  paint();
 
   var menu = document.getElementById('menu'), burger = document.getElementById('burger');
   function closeMenu(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
@@ -458,19 +546,29 @@
   [].forEach.call(menu.querySelectorAll('a'), function(a){ a.addEventListener('click', closeMenu); });
 
   var reveals = [].slice.call(document.querySelectorAll('.reveal'));
-  reveals.forEach(function(el,i){ el.style.transitionDelay = (Math.min(i % 6,5) * 45) + 'ms'; });
+  // stagger inside each grid, not across the whole page
+  document.querySelectorAll('.grid').forEach(function(g){
+    [].slice.call(g.children).forEach(function(el,i){
+      el.style.transitionDelay = Math.min(i,5) * 70 + 'ms';
+    });
+  });
+  var aboutEl = document.getElementById('about');
   function revealCheck(){
     var h = window.innerHeight || document.documentElement.clientHeight;
-    reveals.forEach(function(el){
-      if (el.classList.contains('in')) return;
+    for (var i = 0; i < reveals.length; i++){
+      var el = reveals[i];
+      if (el.classList.contains('in')) continue;
       var r = el.getBoundingClientRect();
-      if (r.top < h * 0.92 && r.bottom > 0) el.classList.add('in');
-    });
+      if (r.top < h * 0.9 && r.bottom > 0) el.classList.add('in');
+    }
+    if (aboutEl && !aboutEl.classList.contains('in')){
+      if (aboutEl.getBoundingClientRect().top < h * 0.72) aboutEl.classList.add('in');
+    }
   }
   window.addEventListener('scroll', revealCheck, {passive:true});
   window.addEventListener('resize', revealCheck);
   window.addEventListener('load', revealCheck);
-  revealCheck(); setTimeout(revealCheck, 400);
+  revealCheck(); setTimeout(revealCheck, 300); setTimeout(revealCheck, 900);
 
   [].forEach.call(document.querySelectorAll('[data-product]'), function(btn){
     btn.addEventListener('click', function(ev){
